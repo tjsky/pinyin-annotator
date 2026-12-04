@@ -1,6 +1,6 @@
 {
   "repository": "tjsky/pinyin-annotator",
-  "updated": "2026-12-02",
+  "updated": "2026-12-04",
   "points": [
     {
       "date": "2026-09-13",
@@ -325,6 +325,10 @@
     {
       "date": "2026-12-02",
       "stars": 446
+    },
+    {
+      "date": "2026-12-04",
+      "stars": 449
     }
   ]
 }
