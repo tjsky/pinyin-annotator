@@ -12,3 +12,6 @@ seg-dict/_decoded.json
 /plus.html
 /zhuyin.html
 /jyutping.html
+
+# 本地文档/报告与截图（仅本地留存，不入库）
+/docs/
