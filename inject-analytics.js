@@ -50,12 +50,16 @@ const MARK = "<!--analytics-->";
 // 用 file: 协议打开时（有人把网页另存为本地文件）不加载，避免上报出 hostname 为空的数据。
 // 属性与 umami 官方标签一致——不给 data-host-url，tracker 会从自己的 src 推断上报地址
 // （已核 main.js：host = currentScript.src.split("/").slice(0,-1).join("/")）。
+// data-performance="true" 是 v3.1.0 起的新要求：核心网页指标（LCP / INP / CLS / FCP / TTFB）
+// 默认关闭，不显式声明就不会采集上报。tracker 从 document.currentScript 读该属性，
+// 动态插入的 script 在执行时同样是 currentScript，所以这样设有效。
 const snippet =
   MARK +
   "<script>(function(){if(location.protocol===\"file:\")return;" +
   "var s=document.createElement(\"script\");s.defer=1;" +
   "s.src=" + JSON.stringify(scriptUrl) + ";" +
   "s.setAttribute(\"data-website-id\"," + JSON.stringify(id) + ");" +
+  "s.setAttribute(\"data-performance\",\"true\");" +
   "document.head.appendChild(s)})()</script>";
 
 if (!fs.existsSync(dir)) {
